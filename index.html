@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AutoVerse</title>
+  <style>
+    body { margin:0; font-family: Arial, sans-serif; background:#f5f5f5; }
+    nav { display:flex; justify-content:space-between; align-items:center; padding:15px; background:#111; color:white; }
+    nav h2 { margin:0; cursor:pointer; }
+    .carousel { position:relative; width:100%; max-height:500px; overflow:hidden; }
+    .slides { display:flex; transition:transform 0.5s ease-in-out; }
+    .slide { min-width:100%; height:500px; color:white; display:flex; flex-direction:column; justify-content:center; align-items:center; font-size:2em; background-size:cover; background-position:center; }
+    .btn { margin-top:15px; padding:10px 20px; background:#ff6600; color:white; border:none; border-radius:5px; cursor:pointer; }
+    .btn:hover { background:#cc5200; }
+    .search-btn { padding:10px 15px; background:#ff6600; color:white; border:none; border-radius:5px; cursor:pointer; }
+    footer { background:#111; color:white; text-align:center; padding:20px; margin-top:40px; }
+  </style>
+</head>
+<body>
+  <nav>
+    <h2 onclick="location.href='index.html'">🌌 AutoVerse</h2>
+    <div>
+      <button class="search-btn" onclick="location.href='search.html'">🔍 Search Cars</button>
+      <span style="cursor:pointer;" onclick="location.href='cart.html'">🛒 Cart (<span id="cart-count">0</span>)</span>
+    </div>
+  </nav>
+
+  <div class="carousel">
+    <div class="slides" id="slides">
+      <div class="slide" style="background-image:url('images/ferrari.jpg')">
+        Ferrari - $200,000
+        <button class="btn" onclick="addToCart('Ferrari',200000)">Order Now</button>
+      </div>
+      <div class="slide" style="background-image:url('images/bugatti.jpg')">
+        Bugatti - $3,000,000
+        <button class="btn" onclick="addToCart('Bugatti',3000000)">Order Now</button>
+      </div>
+      <div class="slide" style="background-image:url('images/bmw.jpg')">
+        BMW - $80,000
+        <button class="btn" onclick="addToCart('BMW',80000)">Order Now</button>
+      </div>
+      <div class="slide" style="background-image:url('images/benz.jpg')">
+        Mercedes Benz - $100,000
+        <button class="btn" onclick="addToCart('Mercedes Benz',100000)">Order Now</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>📧 Email: <a href="mailto:yourname@example.com" style="color:yellow;">yourname@example.com</a></p>
+    <p>📞 Phone: 09057098225</p>
+    <p>📍 Address: 123 Car Street, Auto City, USA</p>
+    <p>🌌 AutoVerse © 2025</p>
+  </footer>
+
+  <script>
+    let index = 0;
+    function showSlides(){
+      let slides = document.getElementById("slides");
+      let total = slides.children.length;
+      index = (index + 1) % total;
+      slides.style.transform = `translateX(${-index * 100}%)`;
+    }
+    setInterval(showSlides, 3000);
+
+    function updateCartCount() {
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+      document.getElementById("cart-count").innerText = cart.length;
+    }
+    updateCartCount();
+
+    function addToCart(car, price) {
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+      cart.push({car, price});
+      localStorage.setItem("cart", JSON.stringify(cart));
+      updateCartCount();
+      alert(car + " added to cart!");
+    }
+  </script>
+</body>
+</html>
